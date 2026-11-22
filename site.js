@@ -3,15 +3,15 @@ const collections = [
     name: "Resin creations",
     category: "resin",
     description: "Handmade keepsakes, jewellery and thoughtful little treasures.",
-    items: ["Keychain", "Jewellery", "Frames", "Varmala preservation", "Blood milk preservation", "Decor items", "Phone covers", "Baby things preservation", "Stationery"],
+    items: ["Keychain", "Name keychain", "Alphabet keychain", "Resin jewellery", "Pendant set", "Photo frame", "Name frame", "Varmala preservation", "Blood milk preservation", "Decor items", "Photo table frame", "Phone covers", "Baby things preservation", "Stationery", "Resin bookmark"],
   },
   {
     name: "Kundan accessories",
     category: "kundan",
     description: "Traditional details and occasion pieces, made to feel like you.",
-    items: ["Earrings", "Rings", "Bracelet", "Invisible chain", "Chain", "Anklet", "Necklace sets", "Hip belts", "Alligator clip", "Centre clip", "Saree pins", "U-pins", "Hair band", "Baby shower", "Marriage", "Name brooches"],
+    items: ["Earrings", "Jhumka earrings", "Stud earrings", "Rings", "Adjustable rings", "Bracelet", "Kundan bracelet", "Invisible chain", "Chain", "Anklet", "Necklace sets", "Bridal necklace set", "Hip belts", "Alligator clip", "Centre clip", "Saree pins", "U-pins", "Hair band", "Baby shower", "Marriage", "Name brooches"],
     groups: [
-      { name: "Jewellery", items: ["Earrings", "Rings", "Bracelet", "Invisible chain", "Chain", "Anklet", "Necklace sets", "Hip belts"] },
+      { name: "Jewellery", items: ["Earrings", "Jhumka earrings", "Stud earrings", "Rings", "Adjustable rings", "Bracelet", "Kundan bracelet", "Invisible chain", "Chain", "Anklet", "Necklace sets", "Bridal necklace set", "Hip belts"] },
       { name: "Brooches", items: ["Alligator clip", "Centre clip", "Saree pins", "U-pins", "Hair band", "Baby shower", "Marriage", "Name brooches"] },
     ],
   },
