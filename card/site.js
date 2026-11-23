@@ -38,6 +38,7 @@ document.addEventListener("keydown", (event) => {
 });
 menuPanel.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
 
+<<<<<<< HEAD
 const headerActions = document.querySelector(".header-actions");
 if (headerActions) {
   const signOutButton = document.createElement("button");
@@ -100,6 +101,8 @@ if (headerActions) {
     });
 }
 
+=======
+>>>>>>> 80190e5af45f4c86534ad5025c8b8e4c2cb490d1
 const currentNav = document.querySelector(`[data-nav="${page}"]`);
 if (currentNav) currentNav.setAttribute("aria-current", "page");
 

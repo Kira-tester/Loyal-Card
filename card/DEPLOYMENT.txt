@@ -1,6 +1,5 @@
 AAYA RESIN ART LOYALTY WEBSITE
 DEPLOYMENT GUIDE
-================
 
 WHAT THIS BUILD IS
 ------------------
@@ -11,6 +10,7 @@ cooldown. It does not create an account, issue a real stamp, or grant a real
 reward. Browser storage can be edited or cleared, so it is not fraud resistant.
 
 Do not use this preview as a live loyalty program or collect real customer
+HEAD
 passwords. Firebase Authentication, customer accounts, Firestore, server-side
 stamp validation, staff redemption, loyalty administration, the real rotating
 QR token, and the privacy/account-deletion flows are not connected in this
@@ -47,6 +47,11 @@ shows only the username, email, and phone; it never returns the password.
 A static preview server such as Live Server does not run the /api/admin
 functions; use Vercel's local development server with the required environment
 variables to test sign-in locally.
+=======
+passwords. Firebase Authentication, verified email, Firestore, server-side
+validation, staff redemption, the admin tools, the real rotating QR token, and
+the privacy/account-deletion flows are not connected in this prototype.
+>>>>>>> 80190e5af45f4c86534ad5025c8b8e4c2cb490d1
 
 QUICK PREVIEW ON YOUR COMPUTER
 ------------------------------
