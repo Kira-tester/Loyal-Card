@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#352044">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin dashboard — AAA Galaxy</title>
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script src="admin-dashboard.js?v=1" defer></script>
+</head>
+<body class="admin-page">
+  <a class="skip-link" href="#main">Skip to dashboard</a>
+  <header class="admin-header">
+    <a class="brand" href="index.html" aria-label="AAA Galaxy home">
+      <img src="photo_6055203696481605402_y.jpg" alt="">
+      <span><span class="brand-name">AAA GALAXY</span><span class="brand-caption">Handmade with a little stardust</span></span>
+    </a>
+    <button class="button admin-logout" id="admin-logout" type="button">Sign out</button>
+  </header>
+  <main class="admin-main admin-dashboard" id="main">
+    <section class="admin-heading">
+      <span class="eyebrow">Private administration</span>
+      <h1>Admin dashboard</h1>
+      <p>Welcome, <span id="admin-name">…</span></p>
+    </section>
+    <section class="admin-card admin-details" aria-labelledby="details-title">
+      <h2 id="details-title">Account details</h2>
+      <dl class="admin-detail-list">
+        <div><dt>Username</dt><dd id="admin-username">…</dd></div>
+        <div><dt>Email</dt><dd><a id="admin-email" href="#">…</a></dd></div>
+        <div><dt>Phone</dt><dd><a id="admin-phone" href="#">…</a></dd></div>
+      </dl>
+      <p class="admin-message" id="admin-dashboard-message" role="status" aria-live="polite"></p>
+    </section>
+    <a class="text-link admin-back-link" href="index.html">Return to store</a>
+  </main>
+  <footer class="admin-footer"><span>AAA Galaxy · Admin access</span></footer>
+</body>
+</html>

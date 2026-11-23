@@ -11,9 +11,35 @@ cooldown. It does not create an account, issue a real stamp, or grant a real
 reward. Browser storage can be edited or cleared, so it is not fraud resistant.
 
 Do not use this preview as a live loyalty program or collect real customer
-passwords. Firebase Authentication, verified email, Firestore, server-side
-validation, staff redemption, the admin tools, the real rotating QR token, and
-the privacy/account-deletion flows are not connected in this prototype.
+passwords. Firebase Authentication, customer accounts, Firestore, server-side
+stamp validation, staff redemption, loyalty administration, the real rotating
+QR token, and the privacy/account-deletion flows are not connected in this
+prototype. The separate Vercel admin login only displays the configured
+administrator contact details; it does not manage loyalty data.
+
+VERCEL ADMIN LOGIN
+------------------
+The private admin pages use Vercel serverless functions under /api/admin.
+Before deploying, add these environment variables in the Vercel project
+settings for every environment where admin access should work:
+
+  ADMIN_USERNAME          Admin_Akesh
+  ADMIN_PASSWORD          Set this to the administrator password you chose.
+  ADMIN_EMAIL             aaagalaxy777@gmail.com
+  ADMIN_PHONE             9600348543
+  ADMIN_SESSION_SECRET    A unique random secret of at least 32 bytes.
+
+Do not put the password or session secret in website JavaScript, HTML, or
+committed files. Use a unique password and generate the session secret with:
+
+  node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+After adding or changing the variables, redeploy the site. Admin sign-in is at
+/card/admin-login.html and the dashboard is at /card/admin.html. The dashboard
+shows only the username, email, and phone; it never returns the password.
+A static preview server such as Live Server does not run the /api/admin
+functions; use Vercel's local development server with the required environment
+variables to test sign-in locally.
 
 QUICK PREVIEW ON YOUR COMPUTER
 ------------------------------
