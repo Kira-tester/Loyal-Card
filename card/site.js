@@ -40,12 +40,6 @@ menuPanel.querySelectorAll("a").forEach((link) => link.addEventListener("click",
 
 const headerActions = document.querySelector(".header-actions");
 if (headerActions) {
-  const signInLink = document.createElement("a");
-  signInLink.className = "header-auth-link";
-  signInLink.href = "admin-login.html";
-  signInLink.textContent = "Sign in";
-  signInLink.setAttribute("aria-label", "Admin sign in");
-
   const signOutButton = document.createElement("button");
   signOutButton.className = "header-signout";
   signOutButton.type = "button";
@@ -58,14 +52,8 @@ if (headerActions) {
   authStatus.setAttribute("aria-live", "polite");
   authStatus.hidden = true;
 
-  const footerAdminLink = document.querySelector('.footer-links a[href="admin-login.html"]');
   const setSignedIn = (signedIn) => {
-    signInLink.hidden = signedIn;
     signOutButton.hidden = !signedIn;
-    if (footerAdminLink) {
-      footerAdminLink.href = signedIn ? "admin.html" : "admin-login.html";
-      footerAdminLink.textContent = signedIn ? "Admin dashboard" : "Admin sign in";
-    }
   };
 
   const showAuthError = (message) => {
@@ -93,7 +81,7 @@ if (headerActions) {
     }
   });
 
-  headerActions.append(signInLink, signOutButton, authStatus);
+  headerActions.append(signOutButton, authStatus);
 
   fetch("/api/admin/session", { credentials: "same-origin", cache: "no-store" })
     .then((response) => {

@@ -27,8 +27,6 @@ async function loadAdminDetails() {
 
   try {
     const details = await response.json();
-    document.querySelector("#admin-name").textContent = details.username;
-    document.querySelector("#admin-username").textContent = details.username;
     const email = document.querySelector("#admin-email");
     email.textContent = details.email;
     email.href = `mailto:${details.email}`;

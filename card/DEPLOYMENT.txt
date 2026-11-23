@@ -23,14 +23,21 @@ The private admin pages use Vercel serverless functions under /api/admin.
 Before deploying, add these environment variables in the Vercel project
 settings for every environment where admin access should work:
 
-  ADMIN_USERNAME          Admin_Akesh
-  ADMIN_PASSWORD          Set this to the administrator password you chose.
-  ADMIN_EMAIL             aaagalaxy777@gmail.com
-  ADMIN_PHONE             9600348543
+  ADMIN_USERNAME          Choose a private administrator username.
+  ADMIN_PASSWORD_HASH     Preferred: a PBKDF2 password hash (see below).
+  ADMIN_PASSWORD          Legacy fallback only; use the hash when possible.
+  ADMIN_EMAIL             The private administrator email.
+  ADMIN_PHONE             The private administrator phone number.
   ADMIN_SESSION_SECRET    A unique random secret of at least 32 bytes.
 
-Do not put the password or session secret in website JavaScript, HTML, or
-committed files. Use a unique password and generate the session secret with:
+Do not put credentials or session secrets in website JavaScript, HTML, or
+committed files. Generate a password hash locally and set only the hash in
+Vercel. Replace <PASSWORD> without saving it in this project:
+
+  node -e "const c=require('crypto');const p=process.env.PASSWORD_FOR_HASH||'';const s=c.randomBytes(16);console.log('pbkdf2$100000$'+s.toString('base64')+'$'+c.pbkdf2Sync(p,s,100000,32,'sha256').toString('base64'))"
+
+Set PASSWORD_FOR_HASH in the shell only while running that command. Use a
+unique password and generate the session secret with:
 
   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
 
