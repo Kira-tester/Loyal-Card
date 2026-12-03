@@ -1,0 +1,24 @@
+now implement the login page. 
+
+create a Admin dashboard that can access only this details.
+user name : Admin_Akesh
+password : Akesh-Galaxy@777
+Email :aaagalaxy777@gmail.com
+phone : 9600348543
+
+
+
+Implemented the full PRD integration structure:
+
+Firebase phone OTP: auth.js
+Supabase client and queries: db.js
+Public configuration placeholders: config.js
+Secure database and loyalty schema: schema.sql
+Updated account, catalogue, loyalty, history, and admin pages
+Removed legacy username/password admin authentication
+Removed remaining merge-conflict markers
+Verified key pages return HTTP 200 locally
+JavaScript syntax checks passed
+Real Firebase and Supabase credentials still need to be added to config.js and schema.sql must be run in Supabase.
+
+

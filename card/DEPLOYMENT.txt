@@ -1,5 +1,6 @@
 AAYA RESIN ART LOYALTY WEBSITE
 DEPLOYMENT GUIDE
+================
 
 WHAT THIS BUILD IS
 ------------------
@@ -10,48 +11,30 @@ cooldown. It does not create an account, issue a real stamp, or grant a real
 reward. Browser storage can be edited or cleared, so it is not fraud resistant.
 
 Do not use this preview as a live loyalty program or collect real customer
-HEAD
 passwords. Firebase Authentication, customer accounts, Firestore, server-side
 stamp validation, staff redemption, loyalty administration, the real rotating
 QR token, and the privacy/account-deletion flows are not connected in this
 prototype. The separate Vercel admin login only displays the configured
 administrator contact details; it does not manage loyalty data.
 
-VERCEL ADMIN LOGIN
-------------------
-The private admin pages use Vercel serverless functions under /api/admin.
-Before deploying, add these environment variables in the Vercel project
-settings for every environment where admin access should work:
+FIREBASE AND SUPABASE
+---------------------
+Set the public project values in card/js/config.js:
 
-  ADMIN_USERNAME          Choose a private administrator username.
-  ADMIN_PASSWORD_HASH     Preferred: a PBKDF2 password hash (see below).
-  ADMIN_PASSWORD          Legacy fallback only; use the hash when possible.
-  ADMIN_EMAIL             The private administrator email.
-  ADMIN_PHONE             The private administrator phone number.
-  ADMIN_SESSION_SECRET    A unique random secret of at least 32 bytes.
+  FIREBASE_CONFIG   apiKey, authDomain, projectId, appId
+  SUPABASE_URL      Supabase project URL
+  SUPABASE_ANON_KEY Public anon key only
 
-Do not put credentials or session secrets in website JavaScript, HTML, or
-committed files. Generate a password hash locally and set only the hash in
-Vercel. Replace <PASSWORD> without saving it in this project:
+Enable Firebase phone authentication and add localhost, 127.0.0.1, and the
+Vercel domain under authorized domains. Enable Firebase Third-Party Auth in
+Supabase and run supabase/schema.sql in the Supabase SQL Editor.
 
-  node -e "const c=require('crypto');const p=process.env.PASSWORD_FOR_HASH||'';const s=c.randomBytes(16);console.log('pbkdf2$100000$'+s.toString('base64')+'$'+c.pbkdf2Sync(p,s,100000,32,'sha256').toString('base64'))"
+After the owner signs in for the first time, copy the Firebase UID from Firebase
+Authentication and insert it once:
 
-Set PASSWORD_FOR_HASH in the shell only while running that command. Use a
-unique password and generate the session secret with:
+  insert into public.admins (firebase_uid) values ('THE_FIREBASE_UID');
 
-  node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
-
-After adding or changing the variables, redeploy the site. Admin sign-in is at
-/card/admin-login.html and the dashboard is at /card/admin.html. The dashboard
-shows only the username, email, and phone; it never returns the password.
-A static preview server such as Live Server does not run the /api/admin
-functions; use Vercel's local development server with the required environment
-variables to test sign-in locally.
-=======
-passwords. Firebase Authentication, verified email, Firestore, server-side
-validation, staff redemption, the admin tools, the real rotating QR token, and
-the privacy/account-deletion flows are not connected in this prototype.
->>>>>>> 80190e5af45f4c86534ad5025c8b8e4c2cb490d1
+Never put the Supabase service-role key in this folder or any client JavaScript.
 
 QUICK PREVIEW ON YOUR COMPUTER
 ------------------------------

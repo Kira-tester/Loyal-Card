@@ -38,71 +38,7 @@ document.addEventListener("keydown", (event) => {
 });
 menuPanel.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenu(false)));
 
-<<<<<<< HEAD
 const headerActions = document.querySelector(".header-actions");
-if (headerActions) {
-  const signOutButton = document.createElement("button");
-  signOutButton.className = "header-signout";
-  signOutButton.type = "button";
-  signOutButton.textContent = "Sign out";
-  signOutButton.hidden = true;
-
-  const authStatus = document.createElement("span");
-  authStatus.className = "header-auth-status";
-  authStatus.setAttribute("role", "status");
-  authStatus.setAttribute("aria-live", "polite");
-  authStatus.hidden = true;
-
-  const setSignedIn = (signedIn) => {
-    signOutButton.hidden = !signedIn;
-  };
-
-  const showAuthError = (message) => {
-    authStatus.textContent = message;
-    authStatus.hidden = false;
-  };
-
-  signOutButton.addEventListener("click", async () => {
-    signOutButton.disabled = true;
-    authStatus.hidden = true;
-    try {
-      const response = await fetch("/api/admin/logout", {
-        method: "POST",
-        credentials: "same-origin",
-      });
-      if (!response.ok) {
-        throw new Error(`Sign-out failed with status ${response.status}.`);
-      }
-      setSignedIn(false);
-    } catch (error) {
-      console.error("Could not sign out from the site header.", error);
-      showAuthError("Could not sign out. Try again.");
-    } finally {
-      signOutButton.disabled = false;
-    }
-  });
-
-  headerActions.append(signOutButton, authStatus);
-
-  fetch("/api/admin/session", { credentials: "same-origin", cache: "no-store" })
-    .then((response) => {
-      if (response.ok) {
-        setSignedIn(true);
-      } else if (response.status === 401) {
-        setSignedIn(false);
-      } else {
-        console.error(`Could not check the admin session. Status ${response.status}.`);
-        showAuthError("Sign-in status unavailable.");
-      }
-    })
-    .catch((error) => {
-      console.error("Could not check the admin session.", error);
-      showAuthError("Sign-in status unavailable.");
-    });
-}
-
-=======
->>>>>>> 80190e5af45f4c86534ad5025c8b8e4c2cb490d1
 const currentNav = document.querySelector(`[data-nav="${page}"]`);
 if (currentNav) currentNav.setAttribute("aria-current", "page");
 

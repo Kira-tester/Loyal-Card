@@ -3,36 +3,160 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#352044">
   <meta name="robots" content="noindex, nofollow">
-  <title>Admin dashboard — AAA Galaxy</title>
-  <link rel="stylesheet" href="styles.css?v=1">
-  <script src="admin-dashboard.js?v=1" defer></script>
+  <title>Admin — AAA Galaxy</title>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="admin.css?v=1">
+  <script type="module" src="admin-dashboard.js"></script>
 </head>
 <body class="admin-page">
-  <a class="skip-link" href="#main">Skip to dashboard</a>
-  <header class="admin-header">
-    <a class="brand" href="index.html" aria-label="AAA Galaxy home">
-      <img src="photo_6055203696481605402_y.jpg" alt="">
-      <span><span class="brand-name">AAA GALAXY</span><span class="brand-caption">Handmade with a little stardust</span></span>
-    </a>
-    <button class="button admin-logout" id="admin-logout" type="button">Sign out</button>
-  </header>
-  <main class="admin-main admin-dashboard" id="main">
-    <section class="admin-heading">
-      <span class="eyebrow">Private administration</span>
-      <h1>Admin dashboard</h1>
+  <div id="admin-login" class="admin-login" hidden>
+    <section class="admin-login-card" aria-labelledby="admin-login-title">
+      <div class="admin-login-brand">
+        <div class="admin-brand-mark">AG</div>
+        <div><strong>AAA Galaxy</strong><span>Administration</span></div>
+      </div>
+      <p class="eyebrow">Secure sign in</p>
+      <h1 id="admin-login-title">Administrator access</h1>
+      <p class="admin-login-copy">Sign in with the registered phone number. Access is granted only by the UID in the Supabase admins table.</p>
+      <form id="admin-phone-form" class="admin-form">
+        <label for="admin-phone">Phone number</label>
+        <input id="admin-phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 96003 48543" required>
+        <button class="admin-button admin-button-primary" type="submit">Send verification code</button>
+      </form>
+      <form id="admin-otp-form" class="admin-form" hidden>
+        <label for="admin-otp">Verification code</label>
+        <input id="admin-otp" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+        <button class="admin-button admin-button-primary" type="submit">Verify &amp; continue</button>
+      </form>
+      <div id="recaptcha-container"></div>
+      <p id="admin-login-message" class="admin-inline-message" role="status"></p>
+      <a class="admin-back-link" href="index.html">Return to website</a>
     </section>
-    <section class="admin-card admin-details" aria-labelledby="details-title">
-      <h2 id="details-title">Account details</h2>
-      <dl class="admin-detail-list">
-        <div><dt>Email</dt><dd><a id="admin-email" href="#">…</a></dd></div>
-        <div><dt>Phone</dt><dd><a id="admin-phone" href="#">…</a></dd></div>
-      </dl>
-      <p class="admin-message" id="admin-dashboard-message" role="status" aria-live="polite"></p>
+  </div>
+
+  <div id="admin-access-denied" class="admin-login" hidden>
+    <section class="admin-login-card admin-access-card">
+      <div class="admin-brand-mark">AG</div>
+      <p class="eyebrow">Authorization required</p>
+      <h1>Access restricted</h1>
+      <p>This account does not have administrator permission.</p>
+      <div class="admin-button-row">
+        <a class="admin-button admin-button-secondary" href="index.html">Return to website</a>
+        <button id="admin-denied-signout" class="admin-button admin-button-danger" type="button">Sign out</button>
+      </div>
     </section>
-    <a class="text-link admin-back-link" href="index.html">Return to store</a>
-  </main>
-  <footer class="admin-footer"><span>AAA Galaxy · Admin access</span></footer>
+  </div>
+
+  <div id="admin-shell" class="admin-shell" hidden>
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <div class="admin-brand">
+        <div class="admin-brand-mark">AG</div>
+        <div><strong>AAA Galaxy</strong><span>Admin panel</span></div>
+      </div>
+      <nav class="admin-nav" aria-label="Admin navigation">
+        <div class="admin-nav-group">
+          <span>Overview</span>
+          <button class="admin-nav-item is-active" data-view="dashboard" type="button">Dashboard</button>
+        </div>
+        <div class="admin-nav-group">
+          <span>Store management</span>
+          <button class="admin-nav-item" data-view="products" type="button">Products</button>
+          <button class="admin-nav-item" data-view="orders" type="button">Orders</button>
+          <button class="admin-nav-item" data-view="customers" type="button">Customers</button>
+          <button class="admin-nav-item" data-view="loyalty" type="button">Loyalty &amp; Rewards</button>
+          <button class="admin-nav-item" data-view="media" type="button">Media Library</button>
+        </div>
+        <div class="admin-nav-group">
+          <span>Configuration</span>
+          <button class="admin-nav-item" data-view="settings" type="button">Website Settings</button>
+          <button class="admin-nav-item" data-view="activity" type="button">Activity Log</button>
+          <button class="admin-nav-item" data-view="security" type="button">Security</button>
+        </div>
+      </nav>
+      <div class="admin-profile">
+        <div class="admin-avatar">A</div>
+        <div><strong>Administrator</strong><span>Store Owner</span></div>
+        <button id="admin-logout" type="button" title="Sign out" aria-label="Sign out">&#8594;</button>
+      </div>
+    </aside>
+    <div class="admin-backdrop" id="admin-backdrop"></div>
+    <main class="admin-main" id="main">
+      <header class="admin-topbar">
+        <button id="admin-menu" class="admin-menu" type="button" aria-label="Open navigation" aria-expanded="false">Menu</button>
+        <div class="admin-breadcrumb"><span>AAA Galaxy</span><b id="admin-page-label">Dashboard</b></div>
+        <div class="admin-avatar">A</div>
+      </header>
+      <div class="admin-content">
+        <section class="admin-view is-active" data-view-panel="dashboard">
+          <div class="admin-page-header"><div><h1>Dashboard</h1><p>Here’s an overview of your store.</p></div></div>
+          <div id="dashboard-kpis" class="admin-kpi-grid"><div class="admin-skeleton"></div><div class="admin-skeleton"></div><div class="admin-skeleton"></div><div class="admin-skeleton"></div></div>
+          <div class="admin-grid-two">
+            <section class="admin-card"><div class="admin-card-heading"><h2>Orders by status</h2></div><div id="status-breakdown" class="admin-status-list"><p class="admin-loading">Loading orders…</p></div></section>
+            <section class="admin-card"><div class="admin-card-heading"><h2>Quick actions</h2></div><div class="admin-quick-actions"><button type="button" data-open-view="products">Add product</button><button type="button" data-open-view="orders">View orders</button><button type="button" data-open-view="loyalty">Manage loyalty</button></div></section>
+          </div>
+          <section class="admin-card admin-table-card"><div class="admin-card-heading"><h2>Recent orders</h2></div><div id="recent-orders" class="admin-table-wrap"><p class="admin-loading">Loading orders…</p></div></section>
+        </section>
+
+        <section class="admin-view" data-view-panel="products">
+          <div class="admin-page-header"><div><h1>Products</h1><p>Manage the store catalogue.</p></div><button id="add-product" class="admin-button admin-button-primary" type="button">Add product</button></div>
+          <section class="admin-card">
+            <div class="admin-toolbar"><input id="product-search" type="search" placeholder="Search products" aria-label="Search products"><select id="product-category" aria-label="Filter category"><option value="">All categories</option></select></div>
+            <div id="product-list" class="admin-table-wrap"><p class="admin-loading">Loading products…</p></div>
+          </section>
+        </section>
+
+        <section class="admin-view" data-view-panel="orders">
+          <div class="admin-page-header"><div><h1>Orders</h1><p>Review and update customer orders.</p></div></div>
+          <section class="admin-card">
+            <div class="admin-toolbar"><input id="order-search" type="search" placeholder="Search order ID" aria-label="Search orders"><select id="order-status" aria-label="Filter order status"><option value="">All statuses</option><option value="placed">Placed</option><option value="completed">Completed</option><option value="cancelled">Cancelled</option></select></div>
+            <div id="order-list" class="admin-table-wrap"><p class="admin-loading">Loading orders…</p></div>
+          </section>
+        </section>
+
+        <section class="admin-view" data-view-panel="customers">
+          <div class="admin-page-header"><div><h1>Customers</h1><p>Customer profiles and loyalty overview.</p></div></div>
+          <section class="admin-card"><div id="customer-list" class="admin-table-wrap"><p class="admin-loading">Loading customers…</p></div></section>
+        </section>
+
+        <section class="admin-view" data-view-panel="loyalty">
+          <div class="admin-page-header"><div><h1>Loyalty &amp; Rewards</h1><p>Review loyalty progress and the stamp target.</p></div></div>
+          <div class="admin-grid-two">
+            <section class="admin-card"><div class="admin-card-heading"><h2>Stamp target</h2></div><form id="stamp-form" class="admin-form"><label for="stamp-target">Stamps required</label><input id="stamp-target" name="target" type="number" min="1" max="100" required><button class="admin-button admin-button-primary" type="submit">Save target</button></form></section>
+            <section class="admin-card"><div class="admin-card-heading"><h2>Overview</h2></div><div id="loyalty-overview" class="admin-mini-kpis"></div></section>
+          </div>
+          <section class="admin-card admin-table-card"><div id="loyalty-list" class="admin-table-wrap"><p class="admin-loading">Loading loyalty cards…</p></div></section>
+        </section>
+
+        <section class="admin-view" data-view-panel="media">
+          <div class="admin-page-header"><div><h1>Media Library</h1><p>Manage product images in Supabase Storage.</p></div><label class="admin-button admin-button-primary" for="media-upload">Upload image</label><input id="media-upload" type="file" accept="image/*" hidden></div>
+          <section class="admin-card"><div id="media-grid" class="admin-media-grid"><p class="admin-loading">Loading media…</p></div></section>
+        </section>
+
+        <section class="admin-view" data-view-panel="settings"><div class="admin-page-header"><div><h1>Website Settings</h1><p>Store-owner editable configuration.</p></div></div><section class="admin-card admin-empty"><h2>Not configured</h2><p>No site-settings table is available in the current schema. Store settings should be added through a reviewed database migration rather than browser storage.</p></section></section>
+        <section class="admin-view" data-view-panel="activity"><div class="admin-page-header"><div><h1>Activity Log</h1><p>Administrator action history.</p></div></div><section class="admin-card admin-empty"><h2>No audit source available</h2><p>The current schema has no server-generated activity-log table or audit function, so no activity records are shown.</p></section></section>
+        <section class="admin-view" data-view-panel="security"><div class="admin-page-header"><div><h1>Security</h1><p>Current authorization and data protection status.</p></div></div><section class="admin-card"><dl class="admin-security-list"><div><dt>Administrator source</dt><dd>Supabase admins table</dd></div><div><dt>Customer authentication</dt><dd>Firebase phone OTP</dd></div><div><dt>Database access</dt><dd>Supabase Third-Party Auth with RLS policies</dd></div><div><dt>Secret keys</dt><dd>No service-role key is used in this frontend</dd></div></dl></section></section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="product-dialog" class="admin-dialog">
+    <form id="product-form" method="dialog">
+      <div class="admin-dialog-header"><div><p class="eyebrow">Catalogue</p><h2 id="product-dialog-title">Add product</h2></div><button class="admin-dialog-close" type="button" aria-label="Close">&times;</button></div>
+      <input type="hidden" name="id">
+      <div class="admin-form-grid">
+        <label>Name<input name="name" required></label>
+        <label>Category<input name="category" list="category-options"></label>
+        <datalist id="category-options"><option value="Resin Art"></option><option value="Kundan Jewellery"></option><option value="Kundan Accessories"></option><option value="Customized Gifts"></option><option value="Handmade Products"></option></datalist>
+        <label>Price (₹)<input name="price" type="number" min="0" step="0.01" required></label>
+        <label>Image URL<input name="image_url" type="url" placeholder="https://…"></label>
+      </div>
+      <label>Description<textarea name="description" rows="4"></textarea></label>
+      <label class="admin-checkbox"><input name="active" type="checkbox" checked> Active product</label>
+      <p id="product-form-message" class="admin-inline-message"></p>
+      <div class="admin-dialog-footer"><button class="admin-button admin-button-secondary admin-dialog-close" type="button">Cancel</button><button class="admin-button admin-button-primary" type="submit">Save product</button></div>
+    </form>
+  </dialog>
+  <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
 </body>
 </html>
